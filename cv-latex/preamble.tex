@@ -27,3 +27,31 @@
 \newcommand{\cvpub}[1]{{\noindent\raggedright\small #1\par}\vspace{1.2ex}}
 
 \input{generated/header.tex}
+
+% ------------------------------------------------------------ header ---
+% Name in teal TeX Gyre Pagella, then one line with three clickable items
+% (icon + text, black, no underline). Replaces moderncv's \makecvtitle.
+\usepackage{tikz}
+\definecolor{orcidgreen}{RGB}{166,206,57}
+\newcommand{\orcidicon}{\tikz[baseline=-0.62ex]{\fill[orcidgreen] (0,0) circle (0.58em);
+  \node[white,inner sep=0pt,font=\sffamily\bfseries\fontsize{6.2}{6.2}\selectfont] at (0,-0.02em) {iD};}}
+% Older moderncv loads Font Awesome 4, newer ones Font Awesome 5: use whichever is there.
+\makeatletter
+\definecolor{cvgrey}{gray}{0.45}
+\@ifpackageloaded{fontawesome}{%
+  \newcommand{\mailicon}{{\color{cvgrey}\scalebox{1.1}{\faEnvelopeO}}}}{%
+  \@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}%
+  \newcommand{\mailicon}{{\color{cvgrey}\scalebox{1.1}{\faEnvelope[regular]}}}}
+\makeatother
+% Line-drawn globe: outline, one meridian, equator and two parallels.
+\newcommand{\webicon}{\tikz[baseline=-0.62ex,line width=0.45pt,cvgrey]{%
+  \draw (0,0) circle (0.55em); \draw (0,0) ellipse (0.24em and 0.55em);
+  \draw (-0.55em,0)--(0.55em,0);
+  \draw (-0.47em,0.28em)--(0.47em,0.28em); \draw (-0.47em,-0.28em)--(0.47em,-0.28em);}}
+\newcommand{\cvheader}{%
+  \begin{center}
+    {\fontfamily{qpl}\fontsize{26}{30}\selectfont\bfseries\color{myCustomColor}\cvname}\\[5pt]
+    \href{mailto:\cvemail}{\mailicon\,{\color{black}\cvemail}}\hspace{1.6em}%
+    \href{https://orcid.org/\cvorcid}{\orcidicon\,{\color{black}\cvorcid}}\hspace{1.6em}%
+    \href{\cvwebpage}{\webicon\,{\color{black}My webpage}}
+  \end{center}\vspace{2pt}}

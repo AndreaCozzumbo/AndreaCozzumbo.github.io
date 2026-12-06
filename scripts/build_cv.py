@@ -117,13 +117,14 @@ def cv_body():
 
 
 def header():
+    """Name and contacts for the \\cvheader macro of preamble.tex."""
     p = load("curriculum/profile.yml")
-    name = {k: rf"\textcolor{{myCustomColor}}{{{tex(p[k])}}}" for k in ("first_name", "last_name")}
     return "\n".join([
-        rf"\name{{{name['first_name']}}}{{{name['last_name']}}}",
-        rf"\email{{{p['email']}}}",
-        rf"\extrainfo{{\href{{https://orcid.org/{p['orcid']}}}{{ORCID {p['orcid']}}}"
-        rf"~~~\href{{{url(p['webpage'])}}}{{{tex(p['webpage'].split('://')[-1])}}}}}",
+        rf"\name{{{tex(p['first_name'])}}}{{{tex(p['last_name'])}}}",
+        rf"\newcommand{{\cvname}}{{{tex(p['first_name'])} {tex(p['last_name'])}}}",
+        rf"\newcommand{{\cvemail}}{{{p['email']}}}",
+        rf"\newcommand{{\cvorcid}}{{{p['orcid']}}}",
+        rf"\newcommand{{\cvwebpage}}{{{url(p['webpage'])}}}",
     ]) + "\n"
 
 
