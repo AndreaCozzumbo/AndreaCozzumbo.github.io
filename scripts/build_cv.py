@@ -125,6 +125,7 @@ def header():
         rf"\newcommand{{\cvemail}}{{{p['email']}}}",
         rf"\newcommand{{\cvorcid}}{{{p['orcid']}}}",
         rf"\newcommand{{\cvwebpage}}{{{url(p['webpage'])}}}",
+        rf"\newcommand{{\cvwebpagetext}}{{{tex(re.sub(r'^https?://', '', p['webpage']).rstrip('/'))}}}",
     ]) + "\n"
 
 
