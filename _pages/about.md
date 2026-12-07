@@ -31,7 +31,7 @@ research:
       we get a distance and a redshift at once, and I use them to find out how dark energy evolves
       without assuming a model for it.
     links:
-      - { name: My code, url: "https://github.com/AndreaCozzumbo/bright_cosmology/tree/main/code" }
+      - { name: My code, url: "https://github.com/AndreaCozzumbo/bright_cosmology" }
       - { name: Tutorial, url: "https://github.com/samueleronchini/acme_tutorials/tree/main/cosmo_tutorial" }
     media:
       - file: fde-reconstruction.png
